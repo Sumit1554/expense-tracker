@@ -1,6 +1,8 @@
 import { Component, inject, signal, computed } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
+import { Observable } from 'rxjs';
+import { Expense } from './core/models/expense';
+import { ExpenseService } from './core/services/expense.service';
 
 @Component({
   selector: 'app-root',
@@ -9,10 +11,9 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './app.css'
 })
 export class App {
-  private http = inject(HttpClient);
-  private url = 'https://localhost:7079/api/Expenses';
+  private expenseService = inject(ExpenseService);
 
-  expenses = signal<any[]>([]);
+  expenses = signal<Expense[]>([]);
   // selected month as yyyy-mm, starting with the current month
   selectedMonth = signal(
     `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}`
@@ -87,10 +88,10 @@ export class App {
 
   // READ: get all records
   load() {
-    this.http.get<any[]>(this.url).subscribe({
+    this.expenseService.getAll().subscribe({
       next: data => {
         this.expenses.set(data);
-        this.message.set('Records: ' + data.length);
+        this.message.set('');
       },
       error: err => this.showError(err)
     });
@@ -108,9 +109,9 @@ export class App {
       category: this.category, date: this.date
     };
     const isNew = this.id === 0;
-    const request = isNew
-      ? this.http.post(this.url, expense)
-      : this.http.put(this.url + '/' + this.id, expense);
+    const request: Observable<unknown> = isNew
+      ? this.expenseService.add(expense)
+      : this.expenseService.update(expense);
 
     request.subscribe({
       next: () => {
@@ -126,7 +127,7 @@ export class App {
     });
   }
 
-  edit(e: any) {
+  edit(e: Expense) {
     this.id = e.id;
     this.title = e.title;
     this.amount = e.amount;
@@ -138,7 +139,7 @@ export class App {
 
   remove(id: number) {
     this.showPopup('🗑️', 'Delete expense?', 'This cannot be undone', () => {
-      this.http.delete(this.url + '/' + id).subscribe({
+      this.expenseService.delete(id).subscribe({
         next: () => {
           if (this.id === id) this.clear();
           this.load();
