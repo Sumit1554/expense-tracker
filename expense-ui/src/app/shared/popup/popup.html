@@ -1,0 +1,17 @@
+@if (popup.data(); as p) {
+  <div class="overlay" animate.leave="overlay-out"
+       (click)="p.confirm ? null : popup.close()">
+    <div class="popup" role="alertdialog" (click)="$event.stopPropagation()">
+      <div class="popup-icon">{{ p.icon }}</div>
+      <h3>{{ p.title }}</h3>
+      <p>{{ p.text }}</p>
+
+      @if (p.confirm) {
+        <button class="danger" (click)="popup.close(); p.confirm()">Delete</button>
+        <button (click)="popup.close()">Cancel</button>
+      } @else {
+        <button (click)="popup.close()">OK</button>
+      }
+    </div>
+  </div>
+}

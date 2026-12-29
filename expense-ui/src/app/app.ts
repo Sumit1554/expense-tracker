@@ -3,15 +3,18 @@ import { FormsModule } from '@angular/forms';
 import { Observable } from 'rxjs';
 import { Expense } from './core/models/expense';
 import { ExpenseService } from './core/services/expense.service';
+import { PopupService } from './core/services/popup.service';
+import { Popup } from './shared/popup/popup';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule],            // needed for [(ngModel)]
+  imports: [FormsModule, Popup],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
   private expenseService = inject(ExpenseService);
+  private popup = inject(PopupService);
 
   expenses = signal<Expense[]>([]);
   // selected month as yyyy-mm, starting with the current month
@@ -100,7 +103,7 @@ export class App {
   // CREATE or UPDATE: runs when Save is clicked
     save() {
     if (!this.title || this.amount <= 0 || !this.category || !this.date) {
-      this.showPopup('⚠️', 'Missing details', 'Enter title, amount, category and date');
+      this.popup.show('⚠️', 'Missing details', 'Enter title, amount, category and date');
       return;
     }
 
@@ -115,7 +118,7 @@ export class App {
 
     request.subscribe({
       next: () => {
-        this.showPopup(isNew ? '✅' : '🔄',
+        this.popup.show(isNew ? '✅' : '🔄',
           isNew ? 'Expense Added' : 'Expense Updated',
           `${expense.title} - ₹${expense.amount}`);
         this.selectedMonth.set(expense.date.slice(0, 7));
@@ -123,7 +126,7 @@ export class App {
         this.clear();
         this.load();
       },
-      error: () => this.showPopup('❌', 'Save failed', 'Please try again')
+      error: () => this.popup.show('❌', 'Save failed', 'Please try again')
     });
   }
 
@@ -133,19 +136,19 @@ export class App {
     this.amount = e.amount;
     this.category = e.category;
     this.date = e.date.slice(0, 10);
-    this.showPopup('✏️', 'Edit mode', `Change "${e.title}" and click Update`);
+    this.popup.show('✏️', 'Edit mode', `Change "${e.title}" and click Update`);
     document.querySelector('.form')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   remove(id: number) {
-    this.showPopup('🗑️', 'Delete expense?', 'This cannot be undone', () => {
+    this.popup.show('🗑️', 'Delete expense?', 'This cannot be undone', () => {
       this.expenseService.delete(id).subscribe({
         next: () => {
           if (this.id === id) this.clear();
           this.load();
-          this.showPopup('✅', 'Deleted', 'Expense removed');
+          this.popup.show('✅', 'Deleted', 'Expense removed');
         },
-        error: () => this.showPopup('❌', 'Delete failed', 'Please try again')
+        error: () => this.popup.show('❌', 'Delete failed', 'Please try again')
       });
     });
   }
@@ -173,19 +176,4 @@ export class App {
     document.body.classList.toggle('light', !this.dark());
     localStorage.setItem('theme', this.dark() ? 'dark' : 'light');
   }
-
-
-    popup = signal<{ icon: string; title: string; text: string; confirm?: () => void } | null>(null);
-  private timer?: ReturnType<typeof setTimeout>;
-
-  showPopup(icon: string, title: string, text: string, confirm?: () => void) {
-    clearTimeout(this.timer);
-    this.popup.set({ icon, title, text, confirm });
-    if (!confirm) this.timer = setTimeout(() => this.closePopup(), 3000);
-  }
-
-  closePopup() {
-    this.popup.set(null);
-  }
-
 }

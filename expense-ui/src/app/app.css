@@ -127,55 +127,6 @@ td button { margin-right: 6px; }
   font-size: 0.85rem;
 }
 
-.overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  place-items: center;
-  background: rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(10px);         /* blurred background */
-  animation: overlay-in 0.25s;
-}
-
-.popup {
-  width: min(320px, 85vw);
-  padding: 28px 20px;
-  text-align: center;
-  color: #fff;
-  border-radius: 28px;
-  background: rgba(30, 30, 55, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-  animation: popup-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.popup-icon {
-  width: 76px;
-  height: 76px;
-  margin: auto;
-  display: grid;
-  place-items: center;
-  font-size: 36px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.15);
-  animation: icon-pop 0.6s 0.15s both cubic-bezier(0.34, 1.56, 0.64, 1),
-             ring 1.2s 0.4s ease-out;
-}
-
-.popup button { margin: 4px; min-width: 90px; color: #1f2a44; background: #fff; }
-.popup button.danger { background: #ef4444; color: #fff; }
-
-.overlay-out { animation: overlay-in 0.2s reverse forwards; }
-
-@keyframes overlay-in { from { opacity: 0; } }
-@keyframes popup-in { from { opacity: 0; transform: translateY(60px) scale(0.6); } }
-@keyframes icon-pop { from { transform: scale(0) rotate(-90deg); } }
-@keyframes ring {
-  from { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6); }
-  to   { box-shadow: 0 0 0 22px rgba(255, 255, 255, 0); }
-}
-
 .glass.form.editing {
   border: 2px solid #fbbf24;
   animation: glow 1.2s ease-in-out infinite alternate;
