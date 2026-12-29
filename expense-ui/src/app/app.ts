@@ -1,13 +1,14 @@
-import { Component, inject, signal, computed } from '@angular/core';
+import { Component, inject, signal, computed, viewChild } from '@angular/core';
 import { Expense } from './core/models/expense';
 import { ExpenseService } from './core/services/expense.service';
 import { PopupService } from './core/services/popup.service';
 import { Popup } from './shared/popup/popup';
 import { Form } from './features/expenses/form/form';
+import { Table } from './features/expenses/table/table';
 
 @Component({
   selector: 'app-root',
-  imports: [Popup, Form],
+  imports: [Popup, Form, Table],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -33,31 +34,11 @@ export class App {
     this.expenses().filter(e => e.date.startsWith(this.selectedMonth()))
   );
 
-  // values typed in the header filters
-  fTitle = signal('');
-  fCategory = signal('');
-  fDate = signal('');
-  fAmount = signal('');
-
-  // selected month's records, after applying the filters
-  tableRows = computed(() =>
-    this.filtered().filter(e =>
-      e.title.toLowerCase().includes(this.fTitle().toLowerCase()) &&
-      (!this.fCategory() || e.category === this.fCategory()) &&
-      (!this.fDate() || e.date.startsWith(this.fDate())) &&
-      (!this.fAmount() || e.amount >= Number(this.fAmount()))
-    )
-  );
-
-  clearFilters() {
-    this.fTitle.set('');
-    this.fCategory.set('');
-    this.fDate.set('');
-    this.fAmount.set('');
-  }
+  // lets App call methods of the table component
+  private table = viewChild(Table);
 
   changeMonth(value: string) {
-    this.clearFilters()
+    this.table()?.clearFilters();
     if (value) this.selectedMonth.set(value);
   }
 
@@ -99,7 +80,7 @@ export class App {
   onSaved(expense: Expense) {
     this.editing.set(null);
     this.selectedMonth.set(expense.date.slice(0, 7));
-    this.clearFilters();
+    this.table()?.clearFilters();
     this.load();
   }
 

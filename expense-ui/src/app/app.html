@@ -24,60 +24,8 @@
   <app-form [record]="editing()" (saved)="onSaved($event)"
             (cancelled)="editing.set(null)" />
 
-  <section class="glass table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Title</th>
-          <th>Category</th>
-          <th>Date</th>
-          <th>Amount</th>
-          <th>Actions</th>
-        </tr>
-        <tr class="filters">
-          <th>
-            <input placeholder="Search" [value]="fTitle()"
-                   (input)="fTitle.set($any($event.target).value)">
-          </th>
-          <th>
-            <select #cat [value]="fCategory()" (change)="fCategory.set(cat.value)">
-              <option value="">All</option>
-              <option value="Food">Food</option>
-              <option value="Travel">Travel</option>
-              <option value="Bills">Bills</option>
-              <option value="Other">Other</option>
-            </select>
-          </th>
-          <th>
-            <input type="date" [value]="fDate()"
-                   (input)="fDate.set($any($event.target).value)">
-          </th>
-          <th>
-            <input type="number" placeholder="Min ₹" [value]="fAmount()"
-                   (input)="fAmount.set($any($event.target).value)">
-          </th>
-          <th><button (click)="clearFilters()">Reset</button></th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (e of tableRows(); track e.id) {
-          <tr animate.enter="pop-in" animate.leave="fade-out"
-              [class.active-row]="e.id === editing()?.id">
-            <td>{{ e.title }}</td>
-            <td>{{ e.category }}</td>
-            <td>{{ e.date.slice(0, 10) }}</td>
-            <td>₹{{ e.amount }}</td>
-            <td>
-              <button (click)="edit(e)" aria-label="Edit">✏️</button>
-              <button (click)="remove(e.id)" aria-label="Delete">🗑️</button>
-            </td>
-          </tr>
-        } @empty {
-          <tr><td colspan="5">No expenses found.</td></tr>
-        }
-      </tbody>
-    </table>
-  </section>
+  <app-table [rows]="filtered()" [editingId]="editing()?.id ?? 0"
+             (editClicked)="edit($event)" (deleteClicked)="remove($event)" />
 </main>
 
 <app-popup />
