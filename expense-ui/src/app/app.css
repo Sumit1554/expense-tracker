@@ -1,0 +1,210 @@
+main { max-width: 640px; margin: auto; padding: 16px; }
+
+.glass {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 24px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.25s;
+}
+.row:hover { transform: translateY(-4px) scale(1.02); }
+
+input, select, button {
+  border: none;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font: inherit;
+}
+
+button { cursor: pointer; transition: transform 0.15s; }
+button:hover { transform: scale(1.05); }
+button:active { transform: scale(0.92); }
+
+.pop-in { animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.fade-out { animation: fade 0.3s forwards; }
+
+@keyframes pop { from { opacity: 0; transform: scale(0.8) translateY(20px); } }
+@keyframes fade { to { opacity: 0; transform: translateX(60px); } }
+
+* { box-sizing: border-box; }
+input, select { width: 100%; min-width: 0; }
+
+/* Phones */
+@media (max-width: 500px) {
+  main { padding: 10px; }
+  .form { grid-template-columns: 1fr; }   /* one field per line */
+  .row { flex-wrap: wrap; }
+  .row > div:last-child {                 /* buttons on their own line */
+    width: 100%;
+    display: flex;
+    gap: 8px;
+  }
+  .row > div:last-child button { flex: 1; }
+  input, select, button { min-height: 44px; font-size: 16px; }  /* easy to tap */
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.chip {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 6px 14px;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 10px;
+  z-index: 10;
+}
+
+.brand { font-size: 1.3rem; font-weight: 700; }
+
+
+.theme-btn {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 50%;          /* makes it round */
+  padding: 0;
+  font-size: 20px;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(12px);
+  transition: transform 0.3s;
+}
+.theme-btn:hover { transform: rotate(25deg) scale(1.08); }
+
+.table-wrap { overflow-x: auto; }   /* scroll sideways on small screens */
+
+table { width: 100%; border-collapse: collapse; }
+
+th, td {
+  padding: 10px 8px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+thead th { border-bottom: 2px solid rgba(255, 255, 255, 0.35); }
+
+tbody td { border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
+
+tbody tr { transition: background 0.25s; }
+tbody tr:hover { background: rgba(255, 255, 255, 0.12); }
+
+td button { margin-right: 6px; }
+
+.month-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.month-bar input { width: auto; }
+
+.filters input, .filters select {
+  min-width: 90px;
+  padding: 6px 8px;
+  font-size: 0.85rem;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);         /* blurred background */
+  animation: overlay-in 0.25s;
+}
+
+.popup {
+  width: min(320px, 85vw);
+  padding: 28px 20px;
+  text-align: center;
+  color: #fff;
+  border-radius: 28px;
+  background: rgba(30, 30, 55, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  animation: popup-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.popup-icon {
+  width: 76px;
+  height: 76px;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  font-size: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  animation: icon-pop 0.6s 0.15s both cubic-bezier(0.34, 1.56, 0.64, 1),
+             ring 1.2s 0.4s ease-out;
+}
+
+.popup button { margin: 4px; min-width: 90px; color: #1f2a44; background: #fff; }
+.popup button.danger { background: #ef4444; color: #fff; }
+
+.overlay-out { animation: overlay-in 0.2s reverse forwards; }
+
+@keyframes overlay-in { from { opacity: 0; } }
+@keyframes popup-in { from { opacity: 0; transform: translateY(60px) scale(0.6); } }
+@keyframes icon-pop { from { transform: scale(0) rotate(-90deg); } }
+@keyframes ring {
+  from { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6); }
+  to   { box-shadow: 0 0 0 22px rgba(255, 255, 255, 0); }
+}
+
+.glass.form.editing {
+  border: 2px solid #fbbf24;
+  animation: glow 1.2s ease-in-out infinite alternate;
+}
+
+tbody tr.active-row { background: rgba(251, 191, 36, 0.25); }
+
+@keyframes glow {
+  from { box-shadow: 0 0 6px rgba(251, 191, 36, 0.4); }
+  to   { box-shadow: 0 0 28px rgba(251, 191, 36, 0.9); }
+}
+
+.btn-add, .btn-clear {
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-add {
+  background: linear-gradient(135deg, #10b981, #059669);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.5);
+}
+
+.btn-add.btn-update {
+  color: #1f2937;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  box-shadow: 0 4px 14px rgba(251, 191, 36, 0.5);
+}
+
+.btn-clear {
+  background: linear-gradient(135deg, #fb7185, #e11d48);
+  box-shadow: 0 4px 14px rgba(225, 29, 72, 0.4);
+}

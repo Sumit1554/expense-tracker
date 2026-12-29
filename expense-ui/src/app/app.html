@@ -1,0 +1,113 @@
+<main>
+  <nav class="glass navbar">
+    <span class="brand">💰 Expense Tracker</span>
+    <button class="theme-btn" (click)="toggleTheme()" aria-label="Switch theme">
+      {{ dark() ? '☀️' : '🌙' }}
+    </button>
+  </nav>
+
+  <section class="glass">
+    <div class="month-bar">
+      <span>Total Expenses - {{ monthLabel() }}</span>
+      <input type="month" [value]="selectedMonth()"
+             (change)="changeMonth($any($event.target).value)">
+    </div>
+    <h2>₹{{ total() }}</h2>
+    <div class="chips">
+      @for (c of categoryTotals(); track c[0]) {
+        <span class="chip">{{ c[0] }}: ₹{{ c[1] }}</span>
+      }
+    </div>
+    <small>{{ message() }}</small>
+  </section>
+
+  <section class="glass form" [class.editing]="id !== 0">
+    <input [(ngModel)]="title" placeholder="Title">
+    <input [(ngModel)]="amount" type="number" placeholder="Amount">
+    <select [(ngModel)]="category">
+      <option value="" disabled>Select Category</option>
+      <option>Food</option>
+      <option>Travel</option>
+      <option>Bills</option>
+      <option>Other</option>
+    </select>
+    <input [(ngModel)]="date" type="date">
+    <button class="btn-add" [class.btn-update]="id !== 0" (click)="save()">
+      {{ id === 0 ? '➕ Add' : '🔄 Update' }}
+    </button>
+    <button class="btn-clear" (click)="clear()">🧹 Clear</button>
+  </section>
+
+  <section class="glass table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Date</th>
+          <th>Amount</th>
+          <th>Actions</th>
+        </tr>
+        <tr class="filters">
+          <th>
+            <input placeholder="Search" [value]="fTitle()"
+                   (input)="fTitle.set($any($event.target).value)">
+          </th>
+          <th>
+            <select #cat [value]="fCategory()" (change)="fCategory.set(cat.value)">
+              <option value="">All</option>
+              <option value="Food">Food</option>
+              <option value="Travel">Travel</option>
+              <option value="Bills">Bills</option>
+              <option value="Other">Other</option>
+            </select>
+          </th>
+          <th>
+            <input type="date" [value]="fDate()"
+                   (input)="fDate.set($any($event.target).value)">
+          </th>
+          <th>
+            <input type="number" placeholder="Min ₹" [value]="fAmount()"
+                   (input)="fAmount.set($any($event.target).value)">
+          </th>
+          <th><button (click)="clearFilters()">Reset</button></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (e of tableRows(); track e.id) {
+          <tr animate.enter="pop-in" animate.leave="fade-out"
+              [class.active-row]="e.id === id">
+            <td>{{ e.title }}</td>
+            <td>{{ e.category }}</td>
+            <td>{{ e.date.slice(0, 10) }}</td>
+            <td>₹{{ e.amount }}</td>
+            <td>
+              <button (click)="edit(e)" aria-label="Edit">✏️</button>
+              <button (click)="remove(e.id)" aria-label="Delete">🗑️</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="5">No expenses found.</td></tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</main>
+
+@if (popup(); as p) {
+  <div class="overlay" animate.leave="overlay-out"
+       (click)="p.confirm ? null : closePopup()">
+    <div class="popup" role="alertdialog" (click)="$event.stopPropagation()">
+      <div class="popup-icon">{{ p.icon }}</div>
+      <h3>{{ p.title }}</h3>
+      <p>{{ p.text }}</p>
+
+      @if (p.confirm) {
+        <button class="danger" (click)="closePopup(); p.confirm()">Delete</button>
+        <button (click)="closePopup()">Cancel</button>
+      } @else {
+        <button (click)="closePopup()">OK</button>
+      }
+    </div>
+  </div>
+}

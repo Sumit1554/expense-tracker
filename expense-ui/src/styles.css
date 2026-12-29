@@ -1,0 +1,58 @@
+/* You can add global styles to this file, and also import other style files */
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  color: #fff;
+  background:
+  radial-gradient(circle at 15% 20%, #7c3aed 0%, transparent 45%),
+  radial-gradient(circle at 85% 30%, #0891b2 0%, transparent 45%),
+  radial-gradient(circle at 50% 90%, #be185d 0%, transparent 50%),
+  #0f172a;
+background-attachment: fixed;
+}
+
+body { transition: color 0.3s, background-color 0.3s; }
+
+/* body.light {
+  color: #1f2a44;
+  background:
+    radial-gradient(circle at 15% 20%, #a99bd6 0%, transparent 50%),
+    radial-gradient(circle at 85% 30%, #86b6c9 0%, transparent 50%),
+    radial-gradient(circle at 50% 90%, #cf9fb8 0%, transparent 55%),
+    #b9c0d4;
+  background-attachment: fixed;
+} */
+
+/* glass cards in light mode */
+/* body.light .glass {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 8px 24px rgba(31, 42, 68, 0.15);
+}
+
+/* inputs and buttons: gentle, not pure white */
+/* body.light input,
+body.light select,
+body.light button {
+  background: rgba(255, 255, 255, 0.55);
+  color: #1f2a44;
+} */ 
+
+/* body.light .chip {
+  background: rgba(255, 255, 255, 0.45);
+} */
+
+/* Dark mode: black with emerald and indigo glow */
+body:not(.light) {
+  background:
+    radial-gradient(circle at 15% 15%, #064e3b 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, #1e1b4b 0%, transparent 50%),
+    #030712;
+  background-attachment: fixed;
+}
+
+body:not(.light) .glass {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+}
