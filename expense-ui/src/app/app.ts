@@ -1,14 +1,13 @@
 import { Component, inject, signal, computed } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { Observable } from 'rxjs';
 import { Expense } from './core/models/expense';
 import { ExpenseService } from './core/services/expense.service';
 import { PopupService } from './core/services/popup.service';
 import { Popup } from './shared/popup/popup';
+import { Form } from './features/expenses/form/form';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule, Popup],
+  imports: [Popup, Form],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -78,12 +77,8 @@ export class App {
     return Object.entries(totals);
   });
 
-  // form values
-  id = 0;                            // 0 = new record, otherwise editing
-  title = '';
-  amount = 0;
-  category = '';
-  date = '';
+  // the record being edited (null = adding a new one)
+  editing = signal<Expense | null>(null);
 
   constructor() {
     this.load();
@@ -100,42 +95,16 @@ export class App {
     });
   }
 
-  // CREATE or UPDATE: runs when Save is clicked
-    save() {
-    if (!this.title || this.amount <= 0 || !this.category || !this.date) {
-      this.popup.show('⚠️', 'Missing details', 'Enter title, amount, category and date');
-      return;
-    }
-
-    const expense = {
-      id: this.id, title: this.title, amount: this.amount,
-      category: this.category, date: this.date
-    };
-    const isNew = this.id === 0;
-    const request: Observable<unknown> = isNew
-      ? this.expenseService.add(expense)
-      : this.expenseService.update(expense);
-
-    request.subscribe({
-      next: () => {
-        this.popup.show(isNew ? '✅' : '🔄',
-          isNew ? 'Expense Added' : 'Expense Updated',
-          `${expense.title} - ₹${expense.amount}`);
-        this.selectedMonth.set(expense.date.slice(0, 7));
-        this.clearFilters();
-        this.clear();
-        this.load();
-      },
-      error: () => this.popup.show('❌', 'Save failed', 'Please try again')
-    });
+  // runs after the form saves a record
+  onSaved(expense: Expense) {
+    this.editing.set(null);
+    this.selectedMonth.set(expense.date.slice(0, 7));
+    this.clearFilters();
+    this.load();
   }
 
   edit(e: Expense) {
-    this.id = e.id;
-    this.title = e.title;
-    this.amount = e.amount;
-    this.category = e.category;
-    this.date = e.date.slice(0, 10);
+    this.editing.set(e);
     this.popup.show('✏️', 'Edit mode', `Change "${e.title}" and click Update`);
     document.querySelector('.form')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
@@ -144,22 +113,13 @@ export class App {
     this.popup.show('🗑️', 'Delete expense?', 'This cannot be undone', () => {
       this.expenseService.delete(id).subscribe({
         next: () => {
-          if (this.id === id) this.clear();
+          if (this.editing()?.id === id) this.editing.set(null);
           this.load();
           this.popup.show('✅', 'Deleted', 'Expense removed');
         },
         error: () => this.popup.show('❌', 'Delete failed', 'Please try again')
       });
     });
-  }
-
-  // empty the form
-  clear() {
-    this.id = 0;
-    this.title = '';
-    this.amount = 0;
-    this.category = '';
-    this.date = '';
   }
 
   private showError(err: any) {

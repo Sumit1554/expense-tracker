@@ -43,6 +43,35 @@ body.light button {
   background: rgba(255, 255, 255, 0.45);
 } */
 
+/* ---- Shared by all components ---- */
+* { box-sizing: border-box; }
+
+.glass {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 24px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+input, select, button {
+  border: none;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font: inherit;
+}
+
+button { cursor: pointer; transition: transform 0.15s; }
+button:hover { transform: scale(1.05); }
+button:active { transform: scale(0.92); }
+input, select { width: 100%; min-width: 0; }
+
+@media (max-width: 500px) {
+  input, select, button { min-height: 44px; font-size: 16px; }
+}
+
 /* Dark mode: black with emerald and indigo glow */
 body:not(.light) {
   background:

@@ -1,0 +1,16 @@
+<section class="glass form" [class.editing]="id() !== 0">
+  <input [(ngModel)]="title" placeholder="Title">
+  <input [(ngModel)]="amount" type="number" placeholder="Amount">
+  <select [(ngModel)]="category">
+    <option value="" disabled>Select Category</option>
+    <option>Food</option>
+    <option>Travel</option>
+    <option>Bills</option>
+    <option>Other</option>
+  </select>
+  <input [(ngModel)]="date" type="date">
+  <button class="btn-add" [class.btn-update]="id() !== 0" (click)="save()">
+    {{ id() === 0 ? '➕ Add' : '🔄 Update' }}
+  </button>
+  <button class="btn-clear" (click)="clear()">🧹 Clear</button>
+</section>

@@ -21,22 +21,8 @@
     <small>{{ message() }}</small>
   </section>
 
-  <section class="glass form" [class.editing]="id !== 0">
-    <input [(ngModel)]="title" placeholder="Title">
-    <input [(ngModel)]="amount" type="number" placeholder="Amount">
-    <select [(ngModel)]="category">
-      <option value="" disabled>Select Category</option>
-      <option>Food</option>
-      <option>Travel</option>
-      <option>Bills</option>
-      <option>Other</option>
-    </select>
-    <input [(ngModel)]="date" type="date">
-    <button class="btn-add" [class.btn-update]="id !== 0" (click)="save()">
-      {{ id === 0 ? '➕ Add' : '🔄 Update' }}
-    </button>
-    <button class="btn-clear" (click)="clear()">🧹 Clear</button>
-  </section>
+  <app-form [record]="editing()" (saved)="onSaved($event)"
+            (cancelled)="editing.set(null)" />
 
   <section class="glass table-wrap">
     <table>
@@ -76,7 +62,7 @@
       <tbody>
         @for (e of tableRows(); track e.id) {
           <tr animate.enter="pop-in" animate.leave="fade-out"
-              [class.active-row]="e.id === id">
+              [class.active-row]="e.id === editing()?.id">
             <td>{{ e.title }}</td>
             <td>{{ e.category }}</td>
             <td>{{ e.date.slice(0, 10) }}</td>
