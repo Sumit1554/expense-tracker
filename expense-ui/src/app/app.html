@@ -14,6 +14,7 @@
 
   <app-table [rows]="filtered()" [editingId]="editing()?.id ?? 0"
              (editClicked)="edit($event)" (deleteClicked)="remove($event)" />
+  <app-footer />
 </main>
 
 <app-popup />

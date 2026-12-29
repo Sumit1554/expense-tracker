@@ -6,10 +6,12 @@ import { Popup } from './shared/popup/popup';
 import { Form } from './features/expenses/form/form';
 import { Table } from './features/expenses/table/table';
 import { Summary } from './features/expenses/summary/summary';
+import { Footer } from './shared/footer/footer';
+
 
 @Component({
   selector: 'app-root',
-  imports: [Popup, Summary, Form, Table],
+  imports: [Popup, Summary, Form, Table, Footer],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

@@ -1,4 +1,8 @@
-main { max-width: 760px; margin: auto; padding: 16px; }
+/* main { max-width: 760px; margin: auto; padding: 16px; } */
+
+:host { display: flex; flex-direction: column; min-height: 100vh; }
+
+main { width: 100%; max-width: 760px; margin: 0 auto; padding: 16px; }
 
 /* Phones */
 @media (max-width: 500px) {
