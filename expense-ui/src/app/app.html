@@ -1,10 +1,10 @@
-<main>
-  <nav class="glass navbar">
-    <span class="brand">💰 Expense Tracker</span>
-    <button class="theme-btn" (click)="toggleTheme()" aria-label="Switch theme">
-      {{ dark() ? '☀️' : '🌙' }}
-    </button>
-  </nav>
+<nav class="navbar">
+  <span class="brand">💰 Expense Tracker</span>
+  <button class="theme-btn" (click)="toggleTheme()" aria-label="Switch theme">
+    {{ dark() ? '☀️' : '🌙' }}
+  </button>
+</nav>
+<main><nav></nav>
 
   <app-summary [rows]="filtered()" [month]="selectedMonth()"
                [message]="message()" (monthChanged)="changeMonth($event)" />
@@ -14,7 +14,8 @@
 
   <app-table [rows]="filtered()" [editingId]="editing()?.id ?? 0"
              (editClicked)="edit($event)" (deleteClicked)="remove($event)" />
-  <app-footer />
+  
 </main>
 
+<app-footer />
 <app-popup />
