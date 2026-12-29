@@ -1,0 +1,16 @@
+<!-- <p>summary works!</p> -->
+
+<section class="glass">
+  <div class="month-bar">
+    <span>Total Expenses - {{ monthLabel() }}</span>
+    <input type="month" [value]="month()"
+           (change)="monthChanged.emit($any($event.target).value)">
+  </div>
+  <h2>₹{{ total() }}</h2>
+  <div class="chips">
+    @for (c of categoryTotals(); track c[0]) {
+      <span class="chip">{{ c[0] }}: ₹{{ c[1] }}</span>
+    }
+  </div>
+  <small>{{ message() }}</small>
+</section>

@@ -5,10 +5,11 @@ import { PopupService } from './core/services/popup.service';
 import { Popup } from './shared/popup/popup';
 import { Form } from './features/expenses/form/form';
 import { Table } from './features/expenses/table/table';
+import { Summary } from './features/expenses/summary/summary';
 
 @Component({
   selector: 'app-root',
-  imports: [Popup, Form, Table],
+  imports: [Popup, Summary, Form, Table],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -21,13 +22,6 @@ export class App {
   selectedMonth = signal(
     `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}`
   );
-
-  // "2026-12" becomes "Dec 2026"
-  monthLabel = computed(() => {
-    const [year, month] = this.selectedMonth().split('-').map(Number);
-    return new Date(year, month - 1)
-      .toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
-  });
 
   // only the records of the selected month
   filtered = computed(() =>
@@ -44,24 +38,14 @@ export class App {
 
   message = signal('Loading...');
 
-  // inside the class, below message
-  total = computed(() =>
-    this.filtered().reduce((sum, e) => sum + e.amount, 0)   // changed
-  );
-
-  // purpose: add up the amount for each category
-  categoryTotals = computed(() => {
-    const totals: Record<string, number> = {};
-    for (const e of this.filtered()) {   // must be filtered(), not expenses()
-      totals[e.category] = (totals[e.category] ?? 0) + e.amount;
-    }
-    return Object.entries(totals);
-  });
+  // purpose: remember and switch the theme
+  dark = signal(localStorage.getItem('theme') !== 'light');
 
   // the record being edited (null = adding a new one)
   editing = signal<Expense | null>(null);
 
   constructor() {
+    document.body.classList.toggle('light', !this.dark());
     this.load();
   }
 
@@ -106,11 +90,6 @@ export class App {
   private showError(err: any) {
     this.message.set('Error: ' + err.message);
   }
-
-  // purpose: remember and switch the theme
-  dark = signal(localStorage.getItem('theme') !== 'light');
-
-  constructorTheme = document.body.classList.toggle('light', !this.dark());
 
   toggleTheme() {
     this.dark.update(value => !value);
