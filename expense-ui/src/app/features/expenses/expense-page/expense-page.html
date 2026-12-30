@@ -1,0 +1,8 @@
+<app-summary [rows]="filtered()" [month]="selectedMonth()"
+             [message]="message()" (monthChanged)="changeMonth($event)" />
+
+<app-form [record]="editing()" (saved)="onSaved($event)"
+          (cancelled)="editing.set(null)" />
+
+<app-table [rows]="filtered()" [editingId]="editing()?.id ?? 0"
+           (editClicked)="edit($event)" (deleteClicked)="remove($event)" />
