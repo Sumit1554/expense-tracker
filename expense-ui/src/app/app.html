@@ -1,20 +1,23 @@
 <nav class="navbar">
   <span class="brand">💰 Expense Tracker</span>
-  <button class="theme-btn" (click)="toggleTheme()" aria-label="Switch theme">
-    {{ dark() ? '☀️' : '🌙' }}
-  </button>
+  <div class="nav-actions">
+    @if (auth.userName()) {
+      <span class="user">👤 {{ auth.userName() }}</span>
+    }
+
+    <button class="theme-btn" (click)="toggleTheme()" aria-label="Switch theme">
+      {{ dark() ? '☀️' : '🌙' }}
+    </button>
+
+    @if (auth.userName()) {
+      <button class="theme-btn logout-btn" (click)="logout()"
+              aria-label="Log out" title="Log out">⏻</button>
+    }
+  </div>
 </nav>
-<main><nav></nav>
 
-  <app-summary [rows]="filtered()" [month]="selectedMonth()"
-               [message]="message()" (monthChanged)="changeMonth($event)" />
-
-  <app-form [record]="editing()" (saved)="onSaved($event)"
-            (cancelled)="editing.set(null)" />
-
-  <app-table [rows]="filtered()" [editingId]="editing()?.id ?? 0"
-             (editClicked)="edit($event)" (deleteClicked)="remove($event)" />
-  
+<main>
+  <router-outlet />
 </main>
 
 <app-footer />

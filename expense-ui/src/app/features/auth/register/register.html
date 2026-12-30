@@ -1,0 +1,17 @@
+<form class="glass auth" (ngSubmit)="register()">
+  <div class="icon">📝</div>
+  <h2>Create account</h2>
+  <p>Start tracking your expenses</p>
+
+  <input name="email" type="email" placeholder="Email" autocomplete="username"
+         [(ngModel)]="email">
+  <input name="password" placeholder="Password" autocomplete="new-password"
+         [type]="showPassword() ? 'text' : 'password'" [(ngModel)]="password">
+  <input name="confirm" placeholder="Confirm password" autocomplete="new-password"
+         [type]="showPassword() ? 'text' : 'password'" [(ngModel)]="confirmPassword">
+
+  <label><input type="checkbox" name="show" [(ngModel)]="showPassword"> Show password</label>
+
+  <button type="submit" class="primary">Register</button>
+  <p>Already have an account? <a routerLink="/login">Log in</a></p>
+</form>

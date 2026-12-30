@@ -1,19 +1,12 @@
-// import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-// import { provideRouter } from '@angular/router';
-// import { routes } from './app.routes';
-
-// export const appConfig: ApplicationConfig = {
-//   providers: [
-//     provideBrowserGlobalErrorListeners(),
-//     provideRouter(routes)
-//   ]
-// };
-
-
 import { ApplicationConfig } from '@angular/core';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideRouter } from '@angular/router';
+import { routes } from './app.routes';
+import { authInterceptor } from './core/interceptors/auth-interceptor';
 
 export const appConfig: ApplicationConfig = {
-  // Purpose: switch on HttpClient, used to call APIs
-  providers: [provideHttpClient()]
+  providers: [
+    provideHttpClient(withInterceptors([authInterceptor])),  // adds the token
+    provideRouter(routes)    // for moving between pages
+  ]
 };
