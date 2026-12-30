@@ -1,7 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { PopupService } from '../../../core/services/popup.service';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -11,6 +12,8 @@ import { PopupService } from '../../../core/services/popup.service';
 })
 export class Login {
   private popup = inject(PopupService);
+  private auth = inject(AuthService);
+  private router = inject(Router);
 
   email = signal('');
   password = signal('');
@@ -21,7 +24,10 @@ export class Login {
       this.popup.show('⚠️', 'Missing details', 'Enter your email and password');
       return;
     }
-    // the API call comes in step 5
-    this.popup.show('🔒', 'Almost there', 'Login will be connected in the next step');
+    this.auth.login(this.email(), this.password()).subscribe({
+      next: () => this.router.navigateByUrl('/expenses'),
+      error: err => this.popup.show('❌', 'Login failed',
+        err.status === 401 ? 'Wrong email or password' : 'Could not reach the server')
+    });
   }
 }

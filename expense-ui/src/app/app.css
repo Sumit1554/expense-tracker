@@ -40,3 +40,19 @@ main { width: 100%; max-width: 760px; margin: 0 auto; padding: 16px; }
   transition: transform 0.3s;
 }
 .theme-btn:hover { transform: rotate(25deg) scale(1.08); }
+
+
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.user {
+  max-width: 180px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;      /* long names end with ... */
+  font-weight: 600;
+}
+.logout-btn { background: rgba(239, 68, 68, 0.45); }
+
+@media (max-width: 500px) {
+  .brand { font-size: 1.05rem; }
+  .user { max-width: 80px; }
+}

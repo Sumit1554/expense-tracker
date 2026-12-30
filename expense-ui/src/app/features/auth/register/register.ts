@@ -1,7 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { PopupService } from '../../../core/services/popup.service';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-register',
@@ -11,6 +12,8 @@ import { PopupService } from '../../../core/services/popup.service';
 })
 export class Register {
   private popup = inject(PopupService);
+  private auth = inject(AuthService);
+  private router = inject(Router);
 
   email = signal('');
   password = signal('');
@@ -33,7 +36,16 @@ export class Register {
       this.popup.show('⚠️', 'Not matching', 'Both passwords must be the same');
       return;
     }
-    // the API call comes in step 5
-    this.popup.show('📝', 'Looks good', 'Registration will be connected in the next step');
+    this.auth.register(this.email(), this.password()).subscribe({
+      next: () => {
+        this.popup.show('✅', 'Account created', 'You can log in now');
+        this.router.navigateByUrl('/login');
+      },
+      error: err => {
+        // the API sends its reasons, such as "email is already taken"
+        const reasons = Object.values(err.error?.errors ?? {}).flat().join(' ');
+        this.popup.show('❌', 'Registration failed', reasons || 'Could not reach the server');
+      }
+    });
   }
 }
