@@ -13,8 +13,11 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi(o =>
     o.OpenApiVersion = Microsoft.OpenApi.OpenApiSpecVersion.OpenApi3_0);
 
+//builder.Services.AddCors(o => o.AddPolicy("Angular", p =>
+//    p.WithOrigins("http://localhost:4200").AllowAnyHeader().AllowAnyMethod()));
+
 builder.Services.AddCors(o => o.AddPolicy("Angular", p =>
-    p.WithOrigins("http://localhost:4200").AllowAnyHeader().AllowAnyMethod()));
+    p.WithOrigins(builder.Configuration["ClientUrl"] ?? "http://localhost:4200").AllowAnyHeader().AllowAnyMethod()));
 
 // NEW: users, roles and login
 builder.Services.AddAuthorization();

@@ -3,6 +3,7 @@ import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
 import { AuthService } from '../services/auth.service';
+import { environment } from '../../../environments/environment';
 
 // Purpose: runs for every request the app sends
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
@@ -11,7 +12,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   // add the token only to calls to our expense API
   const token = auth.getToken();
-  const isExpenseApi = req.url.startsWith('https://localhost:7079/api/');
+  //const isExpenseApi = req.url.startsWith('https://localhost:7079/api/');
+  const isExpenseApi = req.url.startsWith(`${environment.apiUrl}/api/`);
 
   if (token && isExpenseApi) {
     req = req.clone({ setHeaders: { Authorization: `Bearer ${token}` } });

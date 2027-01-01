@@ -1,6 +1,7 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { tap } from 'rxjs';
+import { environment } from '../../../environments/environment';
 
 interface LoginResponse {
   accessToken: string;
@@ -12,7 +13,8 @@ interface LoginResponse {
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private http = inject(HttpClient);
-  private url = 'https://localhost:7079';
+  //private url = 'https://localhost:7079';
+  private url = environment.apiUrl;
 
   // logged-in email ('' = not logged in)
   email = signal(localStorage.getItem('email') ?? '');
