@@ -7,7 +7,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 var connectionString = builder.Configuration.GetConnectionString("ExpenseApiContext")
     ?? throw new InvalidOperationException("Connection string 'ExpenseApiContext' not found.");
-builder.Services.AddDbContext<ExpenseApiContext>(o => o.UseSqlServer(connectionString));
+//builder.Services.AddDbContext<ExpenseApiContext>(o => o.UseSqlServer(connectionString));
+builder.Services.AddDbContext<ExpenseApiContext>(o =>
+    o.UseSqlServer(connectionString, sql => sql.EnableRetryOnFailure()));
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi(o =>
