@@ -1,0 +1,46 @@
+.backdrop {
+  position: fixed; inset: 0; z-index: 20;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0; visibility: hidden; transition: 0.3s;
+  backdrop-filter: blur(4px);
+-webkit-backdrop-filter: blur(8px);
+}
+.backdrop.show { opacity: 1; visibility: visible; }
+
+.sidebar {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 21;
+  width: min(280px, 80vw);
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 16px; overflow-y: auto;
+  color: #fff;
+  background: rgba(6, 30, 51, 0.6);
+  backdrop-filter: blur(24px);
+-webkit-backdrop-filter: blur(24px);
+  border-radius: 28px 0 0 28px;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  transform: translateX(100%);      /* hidden outside the screen */
+  visibility: hidden;
+  transition: transform 0.3s, visibility 0.3s;
+}
+.sidebar.show { transform: translateX(0); visibility: visible; }
+
+.close-btn {
+  align-self: flex-end; width: 44px; height: 44px; flex-shrink: 0;
+  border-radius: 50%; color: inherit;
+  background: rgba(255, 255, 255, 0.18);
+}
+.email {
+  margin: 0; padding-bottom: 12px; font-weight: 600;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.item {
+  display: block; padding: 12px 14px; border-radius: 14px;
+  font: inherit; text-align: left; text-decoration: none;
+  color: inherit; background: rgba(255, 255, 255, 0.08);
+}
+.item:hover { background: rgba(255, 255, 255, 0.2); transform: none; }
+.item.active { background: rgba(16, 185, 129, 0.35); }
+
+.logout { margin-top: auto; background: rgba(239, 68, 68, 0.45); }
+.logout:hover { background: rgba(239, 68, 68, 0.65); }

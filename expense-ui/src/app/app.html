@@ -10,11 +10,15 @@
     </button>
 
     @if (auth.userName()) {
-      <button class="theme-btn logout-btn" (click)="logout()"
-              aria-label="Log out" title="Log out">⏻</button>
+      <button class="theme-btn" (click)="menuOpen.set(true)"
+        aria-label="Open menu" title="Menu">☰</button>
     }
   </div>
 </nav>
+
+@if (auth.userName()) {
+  <app-sidebar [(open)]="menuOpen" />
+}
 
 <main>
   <router-outlet />
