@@ -7,7 +7,7 @@
       <p>{{ p.text }}</p>
 
       @if (p.confirm) {
-        <button class="danger" (click)="popup.close(); p.confirm()">Delete</button>
+        <button class="danger" (click)="popup.close(); p.confirm()">{{ p.confirmLabel }}</button>
         <button (click)="popup.close()">Cancel</button>
       } @else {
         <button (click)="popup.close()">OK</button>

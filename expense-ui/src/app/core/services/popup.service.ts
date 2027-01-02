@@ -4,7 +4,8 @@ export interface PopupData {
   icon: string;
   title: string;
   text: string;
-  confirm?: () => void;   // set only for "Are you sure?" popups
+  confirm?: () => void;
+  confirmLabel?: string;
 }
 
 // Purpose: any screen can open or close the popup through this service
@@ -13,10 +14,18 @@ export class PopupService {
   data = signal<PopupData | null>(null);
   private timer?: ReturnType<typeof setTimeout>;
 
-  show(icon: string, title: string, text: string, confirm?: () => void) {
+  show(
+    icon: string,
+    title: string,
+    text: string,
+    confirm?: () => void,
+    confirmLabel = 'Delete'
+  ) {
     clearTimeout(this.timer);
-    this.data.set({ icon, title, text, confirm });
-    if (!confirm) this.timer = setTimeout(() => this.close(), 3000);
+    this.data.set({ icon, title, text, confirm, confirmLabel });
+    if (!confirm) {
+      this.timer = setTimeout(() => this.close(), 3000);
+    }
   }
 
   close() {
