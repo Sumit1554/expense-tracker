@@ -1,0 +1,14 @@
+<div class="backdrop" [class.show]="open()" (click)="close()"></div>
+
+<aside class="sidebar" [class.show]="open()">
+  <button class="close-btn" (click)="close()" aria-label="Close menu">✕</button>
+
+  <p class="email">{{ auth.email() }}</p>
+
+  <a class="item" routerLink="/expenses" routerLinkActive="active" (click)="close()">
+    🏠 Expenses
+  </a>
+  <button class="item" (click)="manageUsers()">👥 Manage Users</button>
+
+  <button class="item logout" (click)="logout()">🚪 Logout</button>
+</aside>
