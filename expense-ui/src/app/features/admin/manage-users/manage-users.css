@@ -1,0 +1,13 @@
+.tabs { display: flex; gap: 10px; margin-bottom: 12px; }
+.tabs button { flex: 1; color: inherit; background: rgba(255, 255, 255, 0.12); }
+.tabs button.selected { background: rgba(16, 185, 129, 0.55); }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 8px; text-align: left; white-space: nowrap; }
+thead th { border-bottom: 2px solid rgba(255, 255, 255, 0.35); }
+tbody td { border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
+.filters input, .filters select { min-width: 90px; padding: 6px 8px; font-size: 0.85rem; }
+
+button.off { color: #fff; background: #ef4444; }
+button.on  { color: #fff; background: #10b981; }

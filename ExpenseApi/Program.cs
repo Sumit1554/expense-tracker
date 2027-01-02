@@ -39,6 +39,22 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseCors("Angular");
 app.UseAuthorization();
+
+app.Use(async (context, next) =>
+{
+    if (context.User.Identity?.IsAuthenticated == true)
+    {
+        var users = context.RequestServices.GetRequiredService<UserManager<ApplicationUser>>();
+        var user = await users.GetUserAsync(context.User);
+        if (user == null || user.DeleteYN)
+        {
+            context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+            return;
+        }
+    }
+    await next();
+});
+
 app.MapControllers();
 app.MapIdentityApi<ApplicationUser>();   // NEW: /register and /login
 

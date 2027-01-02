@@ -1,7 +1,7 @@
 import { Component, inject, model } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
-import { PopupService } from '../../core/services/popup.service';
+//import { PopupService } from '../../core/services/popup.service';
 
 // Purpose: the side menu that slides in from the right
 @Component({
@@ -14,7 +14,7 @@ import { PopupService } from '../../core/services/popup.service';
 export class Sidebar {
   auth = inject(AuthService);
   private router = inject(Router);
-  private popup = inject(PopupService);
+  //private popup = inject(PopupService);
 
   open = model(false);   // shared with app.html
 
@@ -22,10 +22,10 @@ export class Sidebar {
     this.open.set(false);
   }
 
-  manageUsers() {
-    this.close();
-    this.popup.show('🚧', 'Coming soon', 'Manage Users is the next step.');
-  }
+manageUsers() {
+  this.close();
+  this.router.navigateByUrl('/users');
+}
 
   logout() {
     this.close();
