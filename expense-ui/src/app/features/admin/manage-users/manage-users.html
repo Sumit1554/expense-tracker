@@ -1,0 +1,57 @@
+<h2>👥 Manage Users</h2>
+
+<div class="tabs">
+  <button [class.selected]="showActive()" (click)="showActive.set(true)">
+    Active ({{ activeCount() }})
+  </button>
+  <button [class.selected]="!showActive()" (click)="showActive.set(false)">
+    Inactive ({{ inactiveCount() }})
+  </button>
+</div>
+
+<section class="glass table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Sr No</th><th>Email</th><th>Role</th><th>Status</th><th>Action</th>
+      </tr>
+      <tr class="filters">
+        <th></th>
+        <th>
+          <input placeholder="Search" [value]="fEmail()"
+                 (input)="fEmail.set($any($event.target).value)">
+        </th>
+        <th>
+          <select #role [value]="fRole()" (change)="fRole.set(role.value)">
+            <option value="">All</option>
+            <option value="Admin">Admin</option>
+            <option value="User">User</option>
+          </select>
+        </th>
+        <th></th>
+        <th><button (click)="clearFilters()">Reset</button></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (u of rows(); track u.id) {
+        <tr>
+          <td>{{ $index + 1 }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.role }}</td>
+          <td>{{ u.isActive ? '🟢 Active' : '🔴 Inactive' }}</td>
+          <td>
+            @if (isMe(u)) {
+              <span>You</span>
+            } @else {
+              <button [class]="u.isActive ? 'off' : 'on'" (click)="toggle(u)">
+                {{ u.isActive ? 'Deactivate' : 'Activate' }}
+              </button>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="5">No users found.</td></tr>
+      }
+    </tbody>
+  </table>
+</section>
